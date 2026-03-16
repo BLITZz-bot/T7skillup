@@ -123,11 +123,7 @@ const StudentDashboard = () => {
             </div>
             <span className="font-bold text-zinc-900 text-lg">T7skillup</span>
           </div>
-<<<<<<< HEAD
 
-=======
-          
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
           <div className="flex items-center gap-4">
             <div className="text-right hidden sm:block">
               <p className="text-sm font-semibold text-zinc-900">{userProfile?.name}</p>
@@ -153,11 +149,7 @@ const StudentDashboard = () => {
             </h1>
             <p className="text-zinc-600 text-lg">Let's analyze your placement readiness</p>
           </div>
-<<<<<<< HEAD
 
-=======
-          
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
           {/* Quick stats */}
           <div className="flex gap-4">
             <div className="px-4 py-3 bg-white rounded-xl border border-zinc-200 shadow-sm">
