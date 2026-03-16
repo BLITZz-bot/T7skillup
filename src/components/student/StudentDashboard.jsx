@@ -8,11 +8,7 @@ import { useAuth } from '../../context/AuthContext';
 import { analyzeT7skillup } from '../../services/geminiService';
 import { saveAnalysis, getLatestAnalysis } from '../../services/firestoreService';
 import { industryRoles, allSkills, branches, years } from '../../data/industrySkills';
-<<<<<<< HEAD
 import {
-=======
-import { 
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
   LogOut,
   Search,
   X,
@@ -29,10 +25,7 @@ import {
   Zap,
   Star
 } from 'lucide-react';
-<<<<<<< HEAD
 import ChatbotWidget from '../Chatbot/ChatbotWidget';
-=======
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
 
 const StudentDashboard = () => {
   const { currentUser, userProfile, updateUserProfile, logout } = useAuth();
@@ -43,11 +36,7 @@ const StudentDashboard = () => {
   const [year, setYear] = useState(userProfile?.year || '');
   const [selectedSkills, setSelectedSkills] = useState(userProfile?.skills || []);
   const [careerInterest, setCareerInterest] = useState(userProfile?.career_interest || '');
-<<<<<<< HEAD
 
-=======
-  
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
   // UI state
   const [skillSearch, setSkillSearch] = useState('');
   const [analyzing, setAnalyzing] = useState(false);
@@ -78,11 +67,7 @@ const StudentDashboard = () => {
 
   const handleAnalyze = async () => {
     setError('');
-<<<<<<< HEAD
 
-=======
-    
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
     if (!branch || !year || selectedSkills.length === 0 || !careerInterest) {
       setError('Please complete all fields before analyzing');
       return;
@@ -99,11 +84,7 @@ const StudentDashboard = () => {
       });
 
       const selectedRole = industryRoles.find(r => r.id === careerInterest);
-<<<<<<< HEAD
 
-=======
-      
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
       const analysisResult = await analyzeT7skillup(
         selectedSkills,
         selectedRole,
@@ -167,11 +148,7 @@ const StudentDashboard = () => {
         <div className="mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h1 className="text-3xl font-black text-zinc-900 mb-2 flex items-center gap-3">
-<<<<<<< HEAD
               Hey, {userProfile?.name?.split(' ')[0]}!
-=======
-              Hey, {userProfile?.name?.split(' ')[0]}! 
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
               <span className="text-3xl">👋</span>
             </h1>
             <p className="text-zinc-600 text-lg">Let's analyze your placement readiness</p>
@@ -270,18 +247,10 @@ const StudentDashboard = () => {
                         key={y}
                         type="button"
                         onClick={() => setYear(y)}
-<<<<<<< HEAD
                         className={`py-3 text-sm font-bold rounded-xl transition-all ${year === y
                             ? 'bg-zinc-900 text-white shadow-lg'
                             : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
                           }`}
-=======
-                        className={`py-3 text-sm font-bold rounded-xl transition-all ${
-                          year === y
-                            ? 'bg-zinc-900 text-white shadow-lg'
-                            : 'bg-zinc-100 text-zinc-600 hover:bg-zinc-200'
-                        }`}
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
                       >
                         {y}
                       </button>
@@ -309,18 +278,10 @@ const StudentDashboard = () => {
                     key={role.id}
                     type="button"
                     onClick={() => setCareerInterest(role.id)}
-<<<<<<< HEAD
                     className={`w-full p-4 rounded-xl text-left transition-all flex items-center justify-between ${careerInterest === role.id
                         ? 'bg-zinc-900 text-white shadow-lg'
                         : 'bg-zinc-50 text-zinc-700 hover:bg-zinc-100 border border-zinc-100'
                       }`}
-=======
-                    className={`w-full p-4 rounded-xl text-left transition-all flex items-center justify-between ${
-                      careerInterest === role.id
-                        ? 'bg-zinc-900 text-white shadow-lg'
-                        : 'bg-zinc-50 text-zinc-700 hover:bg-zinc-100 border border-zinc-100'
-                    }`}
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
                   >
                     <div>
                       <p className="font-bold">{role.role_name}</p>
@@ -354,15 +315,9 @@ const StudentDashboard = () => {
                     </p>
                   </div>
                 </div>
-<<<<<<< HEAD
                 <img
                   src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100&h=100&fit=crop"
                   alt=""
-=======
-                <img 
-                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=100&h=100&fit=crop" 
-                  alt="" 
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
                   className="w-14 h-14 rounded-xl object-cover hidden sm:block"
                 />
               </div>
@@ -410,18 +365,10 @@ const StudentDashboard = () => {
                       key={skill}
                       onClick={() => toggleSkill(skill)}
                       disabled={selectedSkills.includes(skill)}
-<<<<<<< HEAD
                       className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${selectedSkills.includes(skill)
                           ? 'bg-zinc-100 text-zinc-400 cursor-not-allowed'
                           : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-900 hover:text-white'
                         }`}
-=======
-                      className={`px-4 py-2 rounded-xl text-sm font-semibold transition-all ${
-                        selectedSkills.includes(skill)
-                          ? 'bg-zinc-100 text-zinc-400 cursor-not-allowed'
-                          : 'bg-zinc-100 text-zinc-700 hover:bg-zinc-900 hover:text-white'
-                      }`}
->>>>>>> 446a50e681f12075205acc8f4e79b703506afbe9
                     >
                       {skill}
                     </button>
